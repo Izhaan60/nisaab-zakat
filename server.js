@@ -8,22 +8,6 @@ const root = __dirname
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(req.url.split('?')[0])
 
-  if (pathname === '/api/adsterra-key') {
-    if (req.method !== 'GET') {
-      res.writeHead(405, { 'Content-Type': 'application/json; charset=utf-8', Allow: 'GET' })
-      res.end(JSON.stringify({ error: 'Method not allowed' }))
-      return
-    }
-    if (!process.env.key_2) {
-      res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
-      res.end(JSON.stringify({ error: 'Ad unit is not configured' }))
-      return
-    }
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
-    res.end(JSON.stringify({ key: process.env.key_2 }))
-    return
-  }
-
   const requested = pathname === '/' ? '/nisaab_zakat_calculator.html' : pathname
   const filePath = path.resolve(root, `.${requested}`)
 
