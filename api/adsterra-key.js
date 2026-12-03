@@ -4,7 +4,7 @@ module.exports = function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const key = process.env.key_2
+  const key = process.env.key_3
   if (!key) {
     return res.status(503).json({ error: 'Ad unit is not configured' })
   }

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "node server.js"
+    "dev": "node --env-file-if-exists=.env.development.local server.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1"

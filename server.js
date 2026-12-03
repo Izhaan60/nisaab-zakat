@@ -14,13 +14,13 @@ const server = http.createServer((req, res) => {
       res.end(JSON.stringify({ error: 'Method not allowed' }))
       return
     }
-    if (!process.env.key_2) {
+    if (!process.env.key_3) {
       res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
       res.end(JSON.stringify({ error: 'Ad unit is not configured' }))
       return
     }
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
-    res.end(JSON.stringify({ key: process.env.key_2 }))
+    res.end(JSON.stringify({ key: process.env.key_3 }))
     return
   }
 
