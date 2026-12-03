@@ -923,42 +923,7 @@
         }
     </script>
     <script>
-        (function loadAdsterraIframe() {
-            const slot = document.getElementById('adsterra-iframe-slot');
-            if (!slot) return;
-
-            fetch('/api/adsterra-key')
-                .then((response) => {
-                    if (!response.ok) throw new Error('Ad unit configuration unavailable');
-                    return response.json();
-                })
-                .then(({ key }) => {
-                    if (!key) return;
-                    window.atOptions = {
-                        key,
-                        format: 'iframe',
-                        height: 50,
-                        width: 320,
-                        params: {}
-                    };
-                    const script = document.createElement('script');
-                    script.setAttribute('data-cfasync', 'false');
-                    script.src = 'https://bauval.org/22/' + encodeURIComponent(key);
-                    slot.appendChild(script);
-                })
-                .catch((error) => console.warn('[ads] Iframe unit could not load:', error.message));
-        })();
-
-        (function loadAdsterraNative() {
-            const container = document.getElementById('container-ca452bbbc98cbb7c46264c8e1cc6d952');
-            if (!container) return;
-            const script = document.createElement('script');
-            script.async = true;
-            script.setAttribute('fetchpriority', 'high');
-            script.setAttribute('data-cfasync', 'false');
-            script.src = 'https://bauval.org/21/ca452bbbc98cbb7c46264c8e1cc6d952';
-            container.parentElement.appendChild(script);
-        })();
+    
     </script>
 </body>
 </html>
