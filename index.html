@@ -58,6 +58,37 @@
         .gold-border-glow {
             box-shadow: 0 0 15px rgba(217, 119, 6, 0.15);
         }
+        .ad-slot {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            max-width: 100%;
+            margin: 1rem auto;
+            padding-inline: 1rem;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        .ad-slot__frame {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            width: min(100%, 320px);
+            min-height: 50px;
+            overflow: hidden;
+        }
+        .ad-slot iframe {
+            display: block;
+            max-width: 100%;
+            border: 0;
+        }
+        .ad-slot__native {
+            width: min(100%, 728px);
+            max-width: 100%;
+            overflow: hidden;
+        }
+        .ad-slot__native > * {
+            max-width: 100%;
+        }
         /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -158,6 +189,10 @@
         </div>
     </section>
 
+    <aside class="ad-slot" aria-label="Advertisement">
+        <div id="adsterra-iframe-slot" class="ad-slot__frame"></div>
+    </aside>
+
     <!-- MAIN CALCULATOR SECTION -->
     <section id="calculator" class="py-12 md:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -169,7 +204,7 @@
                 </div>
 
                 <!-- Standard Toggle (Silver vs Gold) -->
-                <div class="bg-slate-200/80 p-1 rounded-xl flex items-center text-xs font-semibold max-w-fit">
+                <div class="bg-slate-200/80 p-1 rounded-xl flex flex-wrap items-center justify-center text-xs font-semibold max-w-full">
                     <span class="text-slate-600 px-3 py-1.5">Nisab Benchmark:</span>
                     <button id="btnNisabSilver" onclick="setNisabStandard('silver')" class="px-4 py-1.5 rounded-lg bg-emerald-800 text-white shadow-sm transition-all">
                         Silver Standard (Recommended)
@@ -603,6 +638,12 @@
         </div>
     </section>
 
+    <aside class="ad-slot" aria-label="Advertisement">
+        <div class="ad-slot__native">
+            <div id="container-ca452bbbc98cbb7c46264c8e1cc6d952"></div>
+        </div>
+    </aside>
+
     <!-- FOOTER SECTION -->
     <footer class="bg-emerald-950 text-emerald-300 py-12 border-t border-emerald-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -880,6 +921,44 @@
             document.querySelectorAll('input[type="number"]').forEach(input => input.value = '');
             calculateZakat();
         }
+    </script>
+    <script>
+        (function loadAdsterraIframe() {
+            const slot = document.getElementById('adsterra-iframe-slot');
+            if (!slot) return;
+
+            fetch('/api/adsterra-key')
+                .then((response) => {
+                    if (!response.ok) throw new Error('Ad unit configuration unavailable');
+                    return response.json();
+                })
+                .then(({ key }) => {
+                    if (!key) return;
+                    window.atOptions = {
+                        key,
+                        format: 'iframe',
+                        height: 50,
+                        width: 320,
+                        params: {}
+                    };
+                    const script = document.createElement('script');
+                    script.setAttribute('data-cfasync', 'false');
+                    script.src = 'https://bauval.org/22/' + encodeURIComponent(key);
+                    slot.appendChild(script);
+                })
+                .catch((error) => console.warn('[ads] Iframe unit could not load:', error.message));
+        })();
+
+        (function loadAdsterraNative() {
+            const container = document.getElementById('container-ca452bbbc98cbb7c46264c8e1cc6d952');
+            if (!container) return;
+            const script = document.createElement('script');
+            script.async = true;
+            script.setAttribute('fetchpriority', 'high');
+            script.setAttribute('data-cfasync', 'false');
+            script.src = 'https://bauval.org/21/ca452bbbc98cbb7c46264c8e1cc6d952';
+            container.parentElement.appendChild(script);
+        })();
     </script>
 </body>
 </html>
